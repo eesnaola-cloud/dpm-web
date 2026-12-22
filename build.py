@@ -338,7 +338,6 @@ def page_home(lang):
 <div class="hero__veil" aria-hidden="true"></div>
 <div class="trail" aria-hidden="true">{trail_imgs}</div>
 <div class="hero__mark">
-<p class="hero__kicker">{e(ui['welcome'])}</p>
 <img class="hero__logo" src="/assets/img/brand/logo-white.svg" alt="{SITE['brand']}" width="250" height="63" fetchpriority="high">
 </div>
 <a class="hero__cue" href="#intro"><span>{e(ui['scroll'])}</span><i aria-hidden="true"></i></a>

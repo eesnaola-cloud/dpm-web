@@ -57,7 +57,6 @@ UI = {
         "clients_title": "Marcas que confiaron en nosotros",
         "faq_title": "Preguntas frecuentes",
         "scroll": "Scroll",
-        "welcome": "Bienvenido a",
     },
     "en": {
         "lang": "en",
@@ -80,7 +79,6 @@ UI = {
         "clients_title": "Brands that trusted us",
         "faq_title": "Frequently asked questions",
         "scroll": "Scroll",
-        "welcome": "Welcome to",
     },
 }
 
