@@ -60,12 +60,26 @@ def head(page, lang, extra_ld=None, og_image="/assets/img/brand/og.jpg"):
     if extra_ld:
         ld.extend(extra_ld)
 
+    verify = (f'\n<meta name="google-site-verification" content="{SITE["search_console"]}">'
+              if SITE.get("search_console") else "")
+
+    analytics = ""
+    if SITE.get("ga4"):
+        analytics = f"""
+<script async src="https://www.googletagmanager.com/gtag/js?id={SITE['ga4']}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', '{SITE['ga4']}');
+</script>"""
+
     return f"""<!DOCTYPE html>
 <html lang="{ui['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(m['title'])}</title>
+<title>{e(m['title'])}</title>{verify}
 <meta name="description" content="{e(m['desc'])}">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="es" href="{abs_url(page, 'es')}">
@@ -100,7 +114,7 @@ def head(page, lang, extra_ld=None, og_image="/assets/img/brand/og.jpg"):
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script defer src="/assets/js/site.js"></script>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>{analytics}
 </head>
 <body>
 <a class="skip" href="#main">{e(ui['skip'])}</a>
@@ -634,6 +648,15 @@ def page_404():
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id={SITE['ga4']}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', '{SITE['ga4']}');
+// Registra qué URL vieja cayó acá, para armar las redirecciones.
+gtag('event', 'page_not_found', {{ 'pagina_rota': location.pathname, 'vino_de': document.referrer }});
+</script>
 </head>
 <body>
 {header('home', 'es')}

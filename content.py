@@ -15,6 +15,10 @@ SITE = {
     "whatsapp": "https://wa.me/5491169169190",
     "whatsapp_display": "+54 9 11 6916 9190",
     "deck": "https://docs.google.com/presentation/d/1GUuw5KQbLqOA8fcsKjgXnoFevqScAbcm/preview",
+    # Propiedad "dpmlabs.com" de Google Analytics 4, flujo "dpmlabs"
+    "ga4": "G-BQ9NH7SFS4",
+    # Token de verificación de Google Search Console (etiqueta HTML)
+    "search_console": "",
     "city": "Buenos Aires",
     "country": "AR",
     "founded": "2013",
