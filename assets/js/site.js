@@ -106,6 +106,18 @@
   if (!window.matchMedia('(min-width: 768px)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  // Las imágenes del rastro están marcadas como lazy para que los celulares
+  // no las bajen nunca. Acá ya sabemos que el efecto va a correr, así que las
+  // forzamos a cargar: si no, la primera aparece recién al mover el mouse.
+  imgs.forEach(function (img) {
+    img.loading = 'eager';
+    if (!img.complete) {
+      var src = img.getAttribute('src');
+      img.removeAttribute('src');
+      img.setAttribute('src', src);
+    }
+  });
+
   var mouse = { x: 0, y: 0 };
   var cache = { x: null, y: null };
   var last = { x: 0, y: 0 };
